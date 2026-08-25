@@ -1,0 +1,80 @@
+schema_version = 1
+root = ".local/data"
+
+[[dataset]]
+id = "raw_images"
+path = "crayfish_face_data"
+role = "raw"
+description = "Original crayfish image corpus used to derive detector and point-set data."
+
+[[dataset]]
+id = "detector_training"
+path = "detector_training"
+role = "derived"
+description = "Detector training images and COCO annotations."
+
+[[dataset]]
+id = "real_points"
+path = "real_points"
+role = "derived"
+description = "Detected spot coordinates, identity splits, and experiment point sets."
+
+[[dataset]]
+id = "training_hdf5"
+path = "train_test_dataset"
+role = "derived"
+description = "HDF5 point-set datasets used by model training and evaluation."
+
+[[dataset]]
+id = "paper_genetic_background"
+path = "paper_cohorts/genetic_background"
+role = "experiment"
+description = "Full-sibling and unrelated-individual cohorts used for genetic-background evaluation."
+
+[[dataset]]
+id = "paper_longitudinal"
+path = "paper_cohorts/longitudinal"
+role = "experiment"
+description = "Repeated observations across seven molt stages used for longitudinal evaluation."
+
+[[dataset]]
+id = "lite_cross_time"
+path = "dataset_lite/cross_time"
+role = "distribution"
+description = "Compact longitudinal dataset with point sets and reference images."
+
+[[dataset]]
+id = "lite_full_sibling"
+path = "dataset_lite/fu_sibling"
+role = "distribution"
+description = "Compact full-sibling family dataset."
+
+[[dataset]]
+id = "lite_random_subset"
+path = "dataset_lite/random_subset"
+role = "distribution"
+description = "Compact random-population dataset."
+
+[[dataset]]
+id = "lite_manifest"
+path = "dataset_lite/dataset_lite_manifest.json"
+role = "metadata"
+description = "Original manifest for the compact distributable dataset."
+
+[[dataset]]
+id = "archive_cross_time"
+path = "source_archives/cross_time/cross_time.zip"
+role = "source_archive"
+description = "Immutable source archive for the longitudinal dataset."
+
+[[dataset]]
+id = "archive_full_sibling"
+path = "source_archives/fu_sibling/full_sibling.zip"
+role = "source_archive"
+description = "Immutable source archive for the full-sibling dataset."
+
+[[dataset]]
+id = "archive_random_subset"
+path = "source_archives/random_subset/real_points.zip"
+role = "source_archive"
+description = "Immutable source archive for the random-population dataset."

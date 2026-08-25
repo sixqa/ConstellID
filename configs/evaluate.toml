@@ -1,0 +1,10 @@
+[evaluation]
+checkpoint = ".local/models/checkpoints/primary/constellid_fold_1.ckpt"
+data_path = ".local/data/train_test_dataset/test_fam.h5"
+fixed_points = 120
+normalization = "unit_radius"
+batch_size = 256
+num_workers = 4
+k = 3
+test_size = 0.2
+seed = 42

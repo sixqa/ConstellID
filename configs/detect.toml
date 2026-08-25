@@ -1,0 +1,17 @@
+[detection]
+model_path = ".local/models/point_detector/end2end.onnx"
+device = "cpu"
+score_threshold = 0.4
+iou_threshold = 0.08
+minimum_image_dimension = 3072
+slice_height = 800
+slice_width = 1330
+overlap_ratio = 0.2
+include_full_image = true
+slice_batch_size = 4
+# Fraction of each internal slice edge excluded before global suppression.
+edge_margin_ratio = 0.0
+# Normalized center-distance threshold; 0 disables point-aware suppression.
+center_distance_threshold = 0.5
+# Maximum results after global suppression; 0 means unlimited.
+maximum_detections = 0

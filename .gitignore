@@ -1,0 +1,50 @@
+# Local datasets, weights, detector bundles, archived runs and vendored tools.
+.local/
+
+# Runtime artifacts.
+outputs/
+artifacts/
+experiments/figures/**/*.pdf
+experiments/figures/**/*.png
+experiments/figures/**/*.svg
+experiments/figures/**/*.tiff
+
+# Model and dataset files should be distributed as release assets, not Git blobs.
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.bin
+*.pkl
+*.h5
+*.hdf5
+
+# Python build and test state.
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local analysis state.
+.Rhistory
+*.ipynb
+
+# IDE and operating-system files.
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Compiled binaries.
+*.exe
+*.dll
+*.so
+*.dylib

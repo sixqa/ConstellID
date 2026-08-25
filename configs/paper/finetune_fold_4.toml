@@ -1,0 +1,30 @@
+[data]
+train_path = ".local/data/train_test_dataset/train_4.h5"
+val_path = ".local/data/train_test_dataset/test_4.h5"
+fixed_points = 120
+normalization = "unit_radius"
+
+[model]
+num_classes = 679
+embedding_dim = 128
+first_k = 9
+second_k = 11
+
+[training]
+batch_size = 256
+num_workers = 8
+max_epochs = 300
+learning_rate = 0.001
+weight_decay = 0.01
+warmup_epochs = 10
+early_stopping_patience = 20
+precision = "16-mixed"
+seed = 45
+device = "auto"
+gradient_clip_norm = 0.5
+evaluation_runs = 5
+# pretrained_backbone = "outputs/paper/pretraining/simulated/checkpoints/best.pt"
+
+[output]
+root = "outputs"
+experiment_name = "paper/training/finetune_fold_4"

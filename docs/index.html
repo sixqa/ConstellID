@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConstellID Architecture</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 960px; margin: 0 auto; padding: 2rem; line-height: 1.65; }
+    code, pre { font-family: ui-monospace, monospace; }
+    pre { padding: 1rem; overflow: auto; border: 1px solid #8885; border-radius: .5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #8885; padding: .55rem; text-align: left; }
+    .pipeline { font-size: 1.05rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>ConstellID</h1>
+  <p>
+    ConstellID 将小龙虾头胸甲稳定斑点表示为二维点集，通过双阶段动态
+    EdgeGAT 学习跨蜕壳个体嵌入。
+  </p>
+
+  <h2>核心流程</h2>
+  <p class="pipeline">
+    图像 → 生物斑点检测 → 点集标准化 → EdgeGAT 训练/评估
+    → 单文件端到端 ONNX 导出 → 论文实验
+  </p>
+
+  <h2>代码边界</h2>
+  <table>
+    <thead><tr><th>目录</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/constellid/detection</code></td><td>OpenCV 预处理、ONNX Runtime 推理、切片和 NumPy NMS</td></tr>
+      <tr><td><code>src/constellid/data</code></td><td>HDF5、采样与归一化</td></tr>
+      <tr><td><code>src/constellid/models</code></td><td>EdgeGAT 与度量学习头</td></tr>
+      <tr><td><code>src/constellid/training</code></td><td>原生 PyTorch 训练与检查点</td></tr>
+      <tr><td><code>src/constellid/evaluation</code></td><td>嵌入和 KNN 评估</td></tr>
+      <tr><td><code>src/constellid/inference</code></td><td>嵌入推理与 ONNX 导出</td></tr>
+      <tr><td><code>experiments</code></td><td>基线、消融、论文分析和图表</td></tr>
+      <tr><td><code>tools</code></td><td>离线数据与批量检测工具</td></tr>
+    </tbody>
+  </table>
+
+  <h2>项目布局</h2>
+  <pre>point_emd/
+├── src/constellid/    # 核心包
+├── configs/           # TOML 工作流配置
+├── scripts/           # 验证与导出入口
+├── experiments/       # 论文实验
+├── tools/             # 离线工具
+├── tests/             # 回归测试
+├── docs/              # 文档和论文资源
+├── outputs/paper/     # 按实验分类的论文结果
+├── artifacts/         # 忽略的检查点与导出
+└── .local/            # 本地数据、权重和缓存</pre>
+
+  <h2>稳定契约</h2>
+  <ul>
+    <li>点集输入：<code>(B, 120, 2)</code></li>
+    <li>嵌入输出：L2 归一化的 <code>(B, 128)</code></li>
+    <li>旧权重迁移：仅加载 <code>model.*</code>，不改写分类头名称</li>
+    <li>部署：单个 ONNX 内完成归一化、两次 KNN、图卷积和嵌入输出</li>
+  </ul>
+
+  <p>详细说明见 <a href="architecture.md">architecture.md</a>。</p>
+</body>
+</html>

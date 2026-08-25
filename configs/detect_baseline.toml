@@ -1,0 +1,14 @@
+[detection]
+model_path = ".local/models/point_detector/end2end.onnx"
+device = "cpu"
+score_threshold = 0.3
+iou_threshold = 0.1
+minimum_image_dimension = 3072
+slice_height = 800
+slice_width = 1330
+overlap_ratio = 0.2
+include_full_image = true
+slice_batch_size = 1
+edge_margin_ratio = 0.0
+center_distance_threshold = 0.0
+maximum_detections = 0

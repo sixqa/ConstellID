@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "constellid"
+version = "0.1.0"
+description = "Crayfish identification from cephalothorax point constellations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "h5py>=3.8",
+    "numpy>=1.24",
+    "tomli>=2; python_version < '3.11'",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+train = [
+    "scikit-learn>=1.3",
+    "torch-cluster>=1.6",
+    "torch-geometric>=2.5",
+]
+image = [
+    "opencv-python>=4.8",
+    "pillow>=10",
+    "torchvision>=0.16",
+]
+evaluation = [
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+    "seaborn>=0.13",
+]
+research = [
+    "grad-cam>=1.5",
+    "matplotlib>=3.8",
+    "pandas>=2.0",
+    "pillow>=10",
+    "scikit-learn>=1.3",
+    "scipy>=1.11",
+    "seaborn>=0.13",
+    "torch-delaunay",
+    "torchvision>=0.16",
+    "tqdm>=4.66",
+]
+tools = [
+    "hilbertcurve>=2.0",
+    "opencv-python>=4.8",
+    "pillow>=10",
+    "scikit-learn>=1.3",
+    "torch-delaunay",
+    "tqdm>=4.66",
+]
+deployment = [
+    "onnx>=1.15",
+    "onnxruntime>=1.17",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+constellid = "constellid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+cache_dir = ".local/cache/pytest"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
